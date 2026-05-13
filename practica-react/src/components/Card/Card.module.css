@@ -1,0 +1,22 @@
+.card {
+  border: 1px solid #aaaaaa;
+  padding: 16px;
+  margin: 16px;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+.title {
+  font-size: 1.5rem;
+  color: #333333;
+}
+
+.content {
+  font-size: 1rem;
+  color: #666666;
+}
+
+/* Estilos para el contenedor del App del ejercicio */
+.container {
+  padding: 20px;
+}

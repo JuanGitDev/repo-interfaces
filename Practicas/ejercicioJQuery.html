@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 - jQuery Estilos</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <style>
+        body { padding: 20px; font-family: sans-serif; }
+        /* Caja que contiene los textos */
+        .caja-textos {
+            border: 2px solid #333;
+            padding: 20px;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        /* Paneles de selección */
+        .panel {
+            border: 1px solid #aaa;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        button { padding: 10px 20px; cursor: pointer; font-size: 1em; }
+    </style>
+</head>
+<body>
+
+    <h1>Ejercicio 2 - Modifica Estilos</h1>
+
+    <div class="caja-textos">
+        <div id="texto1">TEXTO 1</div>
+        <div id="texto2">TEXTO 2</div>
+        <div id="texto3">TEXTO 3</div>
+    </div>
+
+    <div class="panel">
+        <strong>¿Qué texto quieres modificar?</strong><br>
+        <label><input type="radio" name="selTexto" value="texto1"> Texto 1</label><br>
+        <label><input type="radio" name="selTexto" value="texto2"> Texto 2</label><br>
+        <label><input type="radio" name="selTexto" value="texto3"> Texto 3</label>
+    </div>
+
+    <div class="panel">
+        <strong>¿Qué color le quieres poner?</strong><br>
+        <label><input type="radio" name="selColor" value="red"> Rojo</label><br>
+        <label><input type="radio" name="selColor" value="blue"> Azul</label><br>
+        <label><input type="radio" name="selColor" value="green"> Verde</label>
+    </div>
+
+    <button id="btnAplicar">Aplica Color</button>
+
+    <script>
+        // $(document).ready asegura que el código corra cuando la página cargó
+        $(document).ready(function() {
+            
+            $("#btnAplicar").click(function() {
+                // Paso 1: Obtener el VALOR del radio seleccionado de 'selTexto'
+                // $('input[name="..."]:checked') nos da el input marcado
+                let idTextoSeleccionado = $('input[name="selTexto"]:checked').val();
+                
+                // Paso 2: Obtener el VALOR del color
+                let colorSeleccionado = $('input[name="selColor"]:checked').val();
+
+                // Validación: Si alguno es undefined (no se seleccionó nada), avisamos
+                if(!idTextoSeleccionado || !colorSeleccionado) {
+                    alert("Por favor selecciona un texto y un color.");
+                    return;
+                }
+
+                // Paso 3: Aplicar el estilo
+                // Usamos concatenación "#" + "texto1" -> "#texto1"
+                $("#" + idTextoSeleccionado).css("color", colorSeleccionado);
+                
+                // (Opcional) Si quisieras que los demas vuelvan a negro:
+                // $(".caja-textos div").not("#" + idTextoSeleccionado).css("color", "black");
+            });
+
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+/* ==========================================================
+   HOJA DE ESTILOS PERSONALIZADA - ECOHORIZON
+   Enfoque: Accesibilidad, Usabilidad y Diseño Responsive
+   ========================================================== */
+
+:root {
+    --primary-color: #2d5a27;    /* Verde bosque (Contraste alto) */
+    --secondary-color: #f8f9fa;  /* Gris muy claro para fondo */
+    --accent-color: #e07a5f;     /* Terracota para llamadas a la acción */
+    --text-dark: #212529;
+    --text-muted: #6c757d;
+    --focus-outline: #ff9f1c;    /* Color llamativo para el foco de teclado */
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text-dark);
+    background-color: var(--secondary-color);
+    line-height: 1.7; /* Mejor legibilidad */
+}
+
+/* ACCESIBILIDAD: Mejora de la visibilidad del foco del teclado */
+a:focus, button:focus, input:focus, select:focus, textarea:focus {
+    outline: 3px solid var(--focus-outline) !important;
+    outline-offset: 3px;
+    box-shadow: none !important;
+}
+
+/* NAVBAR PERSONALIZADA */
+.navbar {
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.navbar-brand span {
+    letter-spacing: 1px;
+}
+
+/* BOTONES PERSONALIZADOS */
+.btn-eco {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 30px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-eco:hover, .btn-eco:focus {
+    background-color: #1b3818;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* CAROUSEL / SLIDER */
+.carousel-item img {
+    height: 70vh;
+    object-fit: cover;
+    filter: brightness(0.85); /* Mejora el contraste del texto superior */
+}
+
+.carousel-caption {
+    bottom: 20%;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+}
+
+/* CARDS / REJILLA */
+.card {
+    transition: transform 0.3s ease;
+    border-radius: 15px;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+/* SECCIÓN DE CONTACTO / FORMULARIO */
+.form-label {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+}
+
+/* RESPONSIVE: OCULTAR/MOSTRAR CONTENIDO */
+/* Ocultamos elementos puramente decorativos en pantallas pequeñas para limpiar la interfaz */
+@media (max-width: 576px) {
+    .hide-on-mobile {
+        display: none;
+    }
+    .carousel-item img {
+        height: 40vh; /* Imagen más pequeña en móviles */
+    }
+    .display-4 {
+        font-size: 2rem; /* Títulos más pequeños en móviles */
+    }
+}
+
+/* Mejoras de contraste para texto sobre fondo claro */
+.text-success {
+    color: #1e7e34 !important; /* Verde más oscuro para pasar WCAG */
+}

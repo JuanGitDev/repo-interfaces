@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | EcoHorizon</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <!-- NAVEGACIÓN (IDÉNTICA PARA USABILIDAD/CONSISTENCIA) -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="https://cdn-icons-png.flaticon.com/512/2913/2913520.png" alt="Logo EcoHorizon" width="40" height="40">
+                <span class="fw-bold text-success ms-2">EcoHorizon</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navBarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navBarMain">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Destinos</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="destinos.html">Europa</a></li>
+                            <li><a class="dropdown-item" href="destinos.html">América</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Servicios</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="servicios.html">Guías</a></li>
+                            <li><a class="dropdown-item" href="servicios.html">Alojamientos</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active fw-bold" href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="bg-white p-5 rounded shadow-sm">
+                    <h1 class="text-success mb-4">Contacta con nosotros</h1>
+                    <p class="mb-5">¿Tienes dudas sobre la accesibilidad de un destino? ¿Quieres personalizar tu ruta? Escríbenos y te responderemos en menos de 24 horas.</p>
+                    
+                    <!-- FORMULARIO DE CONTACTO -->
+                    <form action="#" method="POST" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="nombre" class="form-label">Nombre completo <span class="text-danger" aria-hidden="true">*</span></label>
+                                <input type="text" class="form-control" id="nombre" name="nombre" required aria-required="true" placeholder="Ej: Juan Pérez">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Correo electrónico <span class="text-danger" aria-hidden="true">*</span></label>
+                                <input type="email" class="form-control" id="email" name="email" required aria-required="true" placeholder="juan@ejemplo.com">
+                            </div>
+                            <div class="col-12">
+                                <label for="asunto" class="form-label">Motivo de consulta</label>
+                                <select class="form-select" id="asunto" name="asunto">
+                                    <option selected>Información general</option>
+                                    <option value="1">Reserva de destino</option>
+                                    <option value="2">Consulta sobre accesibilidad</option>
+                                    <option value="3">Colaboraciones</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="mensaje" class="form-label">Mensaje <span class="text-danger" aria-hidden="true">*</span></label>
+                                <textarea class="form-control" id="mensaje" name="mensaje" rows="5" required aria-required="true" placeholder="Cuéntanos en qué podemos ayudarte..."></textarea>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="privacidad" required>
+                                    <label class="form-check-label" for="privacidad">
+                                        He leído y acepto la política de privacidad.
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-eco w-100">Enviar Mensaje</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-light py-4 text-center">
+        <p class="mb-0">&copy; 2026 EcoHorizon | Turismo para todos.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

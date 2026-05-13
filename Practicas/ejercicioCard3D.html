@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3 - Animaciones 3D</title>
+    <style>
+        body {
+            /* Fondo que cubre toda la web, sin repetir [cite: 291] */
+            background-image: url('https://via.placeholder.com/1920x1080/001133/ffffff?text=FONDO+CIUDAD+NOCTURNA');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centrar elementos [cite: 284] */
+            min-height: 100vh;
+            margin: 0;
+            padding-top: 50px;
+        }
+
+        /* --- CONTENEDOR DE LA TARJETA (Flip3D) --- */
+        .flip3D {
+            width: 600px;
+            height: 350px;
+            margin: 20px;
+            perspective: 1000px; /* Profundidad para el efecto 3D [cite: 285] */
+        }
+
+        /* --- ELEMENTO QUE GIRA (Inner) --- */
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            /* La transición: transformación, 0.5s, lineal [cite: 286] */
+            transition: transform 0.5s linear; 
+            transform-style: preserve-3d; /* Mantiene el 3D en los hijos */
+        }
+
+        /* ACCIÓN: Al pasar el ratón por el contenedor, el inner gira 180 grados en Y [cite: 268] */
+        .flip3D:hover .flip-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* --- CARAS (Front y Back) --- */
+        .front, .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            /* Importante: Oculta la cara trasera cuando está girada */
+            backface-visibility: hidden; 
+            border-radius: 15px; /* Bordes redondeados [cite: 294] */
+            box-shadow: 0 4px 8px rgba(255,255,255,0.2);
+            overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        /* Estilo FRONTAL (Película y Sinopsis) */
+        .front {
+            background: rgba(0, 0, 0, 0.7); /* Fondo oscuro semitransparente */
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 10px;
+        }
+
+        /* Estilo TRASERO (Lo que se ve al girar) */
+        .back {
+            background-color: rgba(50, 50, 50, 0.9);
+            color: white;
+            transform: rotateY(180deg); /* Ya está girada para que al voltear se vea bien */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- MAQUETACIÓN INTERNA (Flexbox para imagen texto) --- */
+        .poster {
+            width: 40%;
+            height: 90%;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 20px;
+        }
+
+        .info {
+            width: 55%;
+            text-align: left;
+        }
+
+        h2 {
+            background-color: orange; /* Color parecido a imagen [cite: 293] */
+            color: white;
+            padding: 5px;
+            margin-top: 0;
+            border-radius: 5px;
+            font-size: 1.2em;
+        }
+
+        h3 {
+            border-bottom: 1px solid white;
+            padding-bottom: 5px;
+        }
+        
+        /* Maquetación de la parte trasera (Actores / Video) */
+        .actores {
+            display: flex;
+            gap: 15px;
+        }
+        .actor img {
+            width: 100px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #ccc;
+        }
+        
+        iframe {
+            width: 90%;
+            height: 80%;
+            border-radius: 10px;
+            border: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="flip3D">
+        <div class="flip-inner">
+            <div class="front">
+                <img src="https://via.placeholder.com/200x300?text=Sherlock" class="poster" alt="Poster Sherlock">
+                <div class="info">
+                    <h2 style="background-color: #d4af37;">Sherlock Holmes: Juego de sombras</h2>
+                    <h3>Sinopsis</h3>
+                    <p>Sherlock Holmes se enfrenta ahora a su mayor desafío: El profesor Moriarty, una mente criminal que rivaliza con la genialidad del detective.</p>
+                </div>
+            </div>
+            <div class="back">
+                <h2 style="width: 90%; background-color: #d4af37;">Protagonistas</h2>
+                <div class="actores">
+                    <div class="actor">
+                        <img src="https://via.placeholder.com/100x120?text=Robert" alt="Robert Downey Jr">
+                        <p>Robert Downey Jr.</p>
+                    </div>
+                    <div class="actor">
+                        <img src="https://via.placeholder.com/100x120?text=Jude" alt="Jude Law">
+                        <p>Jude Law</p>
+                    </div>
+                    <div class="actor">
+                        <img src="https://via.placeholder.com/100x120?text=Noomi" alt="Noomi Rapace">
+                        <p>Noomi Rapace</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flip3D">
+        <div class="flip-inner">
+            <div class="front">
+                <img src="https://via.placeholder.com/200x300?text=Blade+Runner" class="poster" alt="Poster Blade Runner">
+                <div class="info">
+                    <h2 style="background-color: #ff8c00;">Blade Runner</h2>
+                    <h3>Sinopsis</h3>
+                    <p>A principios del siglo XXI se creó un robot llamado Nexus 6. Era virtualmente idéntico al hombre pero superior en fuerza y agilidad.</p>
+                </div>
+            </div>
+            <div class="back">
+                <iframe src="https://www.youtube.com/embed/eogpIG53Cis" title="Trailer"></iframe>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

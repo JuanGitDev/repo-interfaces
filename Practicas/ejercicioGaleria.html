@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 - Galería Fotográfica</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f0f0;
+        }
+
+        /* --- CABECERA (Requisitos del enunciado) --- */
+        h1 {
+            border: 2px solid #333; /* Borde de cabecera [cite: 204] */
+            padding: 20px;
+            display: inline-block;
+            
+            /* ANIMACIÓN 1: Cambio de tamaño (40px -> 50px -> 40px) en 5s */
+            font-size: 40px;
+            animation: animacionTamano 5s infinite; /* [cite: 205] */
+            
+            /* Transición suave para el cambio de color */
+            transition: color 3s; /* [cite: 207] */
+        }
+
+        /* ANIMACIÓN 2: Hover cambia de color (Rojo a Verde) */
+        h1:hover {
+            color: green; /* Verde al pasar el ratón */
+            /* Nota: Empieza en negro/rojo según se defina, aquí usaremos transición */
+        }
+        
+        /* Definición de la animación de tamaño con @keyframes */
+        @keyframes animacionTamano {
+            0% { font-size: 40px; }
+            50% { font-size: 50px; }
+            100% { font-size: 40px; }
+        }
+
+        /* --- GRID DE IMÁGENES (3 filas x 4 columnas) [cite: 200] --- */
+        .galeria {
+            display: grid;
+            /* 4 columnas de igual tamaño (1 fracción cada una) */
+            grid-template-columns: repeat(4, 1fr); 
+            /* Espaciado de 5px entre imágenes [cite: 208] */
+            gap: 5px; 
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 10px;
+            background-color: white;
+            border: 1px solid #ddd;
+        }
+
+        .galeria img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover; /* Recorta la imagen para que no se deforme */
+            cursor: pointer;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 style="color: red;">WEB DE FOTOGRAFÍA CIFP LA LABORAL</h1>
+
+    <div class="galeria">
+        <img src="https://via.placeholder.com/300x200?text=Foto+1" alt="Gato sentado" title="Un gato muy tranquilo">
+        <img src="https://via.placeholder.com/300x200?text=Foto+2" alt="Perro manta" title="Perro con frío">
+        <img src="https://via.placeholder.com/300x200?text=Foto+3" alt="Ovejas" title="Ovejas hablando">
+        <img src="https://via.placeholder.com/300x200?text=Foto+4" alt="León" title="León rugiendo">
+        
+        <img src="https://via.placeholder.com/300x200?text=Foto+5" alt="Gato 2" title="Otro gato">
+        <img src="https://via.placeholder.com/300x200?text=Foto+6" alt="Perro 2" title="Perro bosque">
+        <img src="https://via.placeholder.com/300x200?text=Foto+7" alt="Ovejas 2" title="Rebaño">
+        <img src="https://via.placeholder.com/300x200?text=Foto+8" alt="León 2" title="Rey de la selva">
+        
+        <img src="https://via.placeholder.com/300x200?text=Foto+9" alt="Gato 3" title="Gato mirando">
+        <img src="https://via.placeholder.com/300x200?text=Foto+10" alt="Perro 3" title="Perro corriendo">
+        <img src="https://via.placeholder.com/300x200?text=Foto+11" alt="Ovejas 3" title="Oveja negra">
+        <img src="https://via.placeholder.com/300x200?text=Foto+12" alt="León 3" title="Leona cazando">
+    </div>
+
+</body>
+</html>

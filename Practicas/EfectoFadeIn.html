@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 - FadeIn</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        
+        /* Estilos de las cajas */
+        .caja {
+            width: 100%;
+            height: 100px;
+            margin-bottom: 10px;
+            display: none; /* IMPORTANTE: Ocultas inicialmente */
+        }
+        
+        #caja1 { background-color: yellow; }
+        #caja2 { background-color: #ff4444; } /* Rojo suave */
+        #caja3 { background-color: blue; }
+        
+        button {
+            padding: 10px 20px;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>MUESTRA CAJAS - EJERCICIO 1</h1>
+
+    <button id="btnMostrar">PULSA AQUÍ</button>
+
+    <div id="caja1" class="caja"></div>
+    <div id="caja2" class="caja"></div>
+    <div id="caja3" class="caja"></div>
+
+    <script>
+        $(document).ready(function() {
+            $("#btnMostrar").click(function() {
+                // Caja 1: Velocidad por defecto (aprox 400ms)
+                $("#caja1").fadeIn();
+                
+                // Caja 2: Velocidad "slow" (600ms)
+                $("#caja2").fadeIn("slow");
+                
+                // Caja 3: Velocidad personalizada 4 segundos (4000ms)
+                $("#caja3").fadeIn(4000);
+            });
+        });
+    </script>
+</body>
+</html>

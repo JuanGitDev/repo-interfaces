@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 - DOM Formulario</title>
+    <style>
+        /* Estilos básicos para la maquetación */
+        body { font-family: sans-serif; padding: 20px; }
+        .bloque { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+        .container-aficiones { display: flex; align-items: center; gap: 20px; }
+        select { width: 120px; height: 100px; padding: 5px; }
+        .botones-accion { display: flex; flex-direction: column; gap: 10px; }
+        label { margin-right: 15px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h1>Ejercicio 1 - Acceso a DOM con Formulario</h1>
+
+    <form id="miFormulario">
+        <div class="bloque">
+            <p><input type="text" id="nombre" placeholder="Nombre"> Nombre</p>
+            <p><input type="text" id="apellidos" placeholder="Apellidos"> Apellidos</p>
+            <p><input type="email" id="correo" placeholder="Correo electrónico"> Correo electrónico</p>
+        </div>
+
+        <div class="bloque">
+            <legend>Sexo</legend>
+            <label><input type="radio" name="sexo" value="Hombre" checked> Hombre</label>
+            <label><input type="radio" name="sexo" value="Mujer"> Mujer</label>
+        </div>
+
+        <div class="bloque">
+            <legend>Aficiones</legend>
+            <div class="container-aficiones">
+                <select id="listaOrigen" multiple size="4">
+                    <option value="Cine">Cine</option>
+                    <option value="Leer">Leer</option>
+                    <option value="Programar">Programar</option>
+                    <option value="Deporte">Deporte</option>
+                </select>
+
+                <div class="botones-accion">
+                    <button type="button" id="btnAnadir">Añade afición >></button>
+                    <button type="button" id="btnQuitar"><< Quita afición</button>
+                </div>
+
+                <select id="listaDestino" multiple size="4"></select>
+            </div>
+        </div>
+
+        <button type="button" id="btnValidar">Validar formulario</button>
+    </form>
+
+    <script>
+        // --- 1. REFERENCIAS A ELEMENTOS ---
+        const btnAnadir = document.getElementById('btnAnadir');
+        const btnQuitar = document.getElementById('btnQuitar');
+        const listaOrigen = document.getElementById('listaOrigen');
+        const listaDestino = document.getElementById('listaDestino');
+        const btnValidar = document.getElementById('btnValidar');
+
+        // --- 2. FUNCIÓN PARA MOVER ELEMENTOS ---
+        // Recibe la lista de donde salen (origen) y a donde van (destino)
+        function moverElementos(origen, destino) {
+            // Convertimos las opciones seleccionadas en un Array real para poder recorrerlo
+            const seleccionados = Array.from(origen.selectedOptions);
+            
+            seleccionados.forEach(opcion => {
+                // TRUCO: appendChild MUEVE el elemento si ya existe en el DOM.
+                // No hace falta borrarlo del origen manualmente.
+                destino.appendChild(opcion);
+                opcion.selected = false; // Desmarcamos para estética
+            });
+        }
+
+        // Asignamos eventos a los botones de mover
+        btnAnadir.addEventListener('click', () => moverElementos(listaOrigen, listaDestino));
+        btnQuitar.addEventListener('click', () => moverElementos(listaDestino, listaOrigen));
+
+        // --- 3. VALIDACIÓN Y MENSAJE FINAL ---
+        btnValidar.addEventListener('click', () => {
+            // Recogemos valores
+            const nombre = document.getElementById('nombre').value;
+            const apellidos = document.getElementById('apellidos').value;
+            const correo = document.getElementById('correo').value;
+            // Para radio button: buscamos el que esté ':checked'
+            const sexo = document.querySelector('input[name="sexo"]:checked').value;
+
+            // Validación simple
+            if(nombre === "" || apellidos === "" || correo === "") {
+                alert("Faltan datos obligatorios (Nombre, Apellidos o Correo)");
+                return; // Cortamos la ejecución aquí
+            }
+
+            // Lógica de Aficiones (Singular/Plural)
+            let textoAficiones = "";
+            // options es una colección de los elementos <option> dentro del select destino
+            const misAficiones = listaDestino.options; 
+
+            if (misAficiones.length === 0) {
+                textoAficiones = "No tiene aficiones";
+            } else {
+                // Convertimos a array de textos (ej: ["Cine", "Deporte"])
+                const arrayTexto = Array.from(misAficiones).map(opt => opt.text);
+                
+                if (misAficiones.length === 1) {
+                    textoAficiones = "Tiene como afición: " + arrayTexto[0];
+                } else {
+                    // .join une el array con el separador que le digamos
+                    textoAficiones = "Tiene como aficiones: " + arrayTexto.join(" y ");
+                }
+            }
+
+            // Lógica de Usuario/Usuaria según sexo
+            const prefijo = (sexo === "Hombre") ? "El usuario" : "La usuaria";
+
+            // Construcción del mensaje con Template String (comillas invertidas ` `)
+            const mensaje = `${prefijo} ${nombre} ${apellidos} tiene como correo electrónico:\n` +
+                            `${correo}\n` +
+                            `${textoAficiones}`;
+
+            alert(mensaje);
+        });
+    </script>
+</body>
+</html>

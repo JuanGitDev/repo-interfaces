@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego Emparejados | Práctica DIW</title>
+    <!-- Bootstrap 5 para el diseño adaptativo -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- jQuery UI CSS para estilos básicos de interacciones -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="css/juego.css">
+</head>
+<body class="bg-light">
+
+    <div class="container text-center py-5">
+        <div class="bg-white p-4 rounded shadow-sm mb-4">
+            <h1 class="display-5 fw-bold text-primary">EMPAREJADOS</h1>
+            <p class="text-muted">Arrastra los bloques de color a su descripción correspondiente.</p>
+            <p class="small text-danger fw-bold">¡Solo ganarás si lo haces a la primera (sin errores)!</p>
+        </div>
+
+        <!-- Panel de Estado (Marcador y Cronómetro) -->
+        <div class="row justify-content-center mb-5 g-3">
+            <div class="col-md-4">
+                <div class="p-3 bg-white border-start border-4 border-primary rounded shadow-sm">
+                    <h2 class="h4 m-0">Marcador: <span id="score" class="text-primary">0</span></h2>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div id="timer-container" class="p-3 bg-success text-white rounded shadow-sm transition-all">
+                    <h2 class="h4 m-0">Tiempo restante: <span id="time">8</span></h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Zonas de Destino (Droppables) -->
+        <div class="row justify-content-center mb-5" id="drop-zones">
+            <div class="col-lg-3 col-md-4 col-sm-12 mb-3">
+                <div class="drop-box border bg-secondary-subtle p-4" data-color="azul">
+                    <p class="fw-bold m-0">Color del cielo</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-12 mb-3">
+                <div class="drop-box border bg-secondary-subtle p-4" data-color="verde">
+                    <p class="fw-bold m-0">Color del cesped</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-4 col-sm-12 mb-3">
+                <div class="drop-box border bg-secondary-subtle p-4" data-color="azul">
+                    <p class="fw-bold m-0">Color del mar</p>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-5">
+
+        <!-- Elementos Arrastrables (Draggables) -->
+        <div class="d-flex flex-wrap justify-content-center gap-3 py-3" id="drag-items">
+            <div class="drag-item border p-3 bg-white shadow-sm" data-color="rojo">rojo</div>
+            <div class="drag-item border p-3 bg-white shadow-sm" data-color="azul">azul</div>
+            <div class="drag-item border p-3 bg-white shadow-sm" data-color="amarillo">amarillo</div>
+            <div class="drag-item border p-3 bg-white shadow-sm" data-color="verde">verde</div>
+            <div class="drag-item border p-3 bg-white shadow-sm" data-color="naranja">naranja</div>
+            <div class="drag-item border p-3 bg-white shadow-sm" data-color="azul">azul</div>
+        </div>
+
+    </div>
+
+    <!-- IMPORTANTE: Cargar jQuery antes de jQuery UI -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <!-- Script del juego -->
+    <script src="js/juego.js"></script>
+</body>
+</html>

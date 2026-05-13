@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicios 2 y 3 - Callbacks</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .parrafo {
+            font-size: 1.5em;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+        button { margin: 10px 0; padding: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h1>Ejercicio 2 y 3: Callbacks</h1>
+
+    <h3>Ejercicio 2 (Con Callback)</h3>
+    <p id="texto2" class="parrafo">Este es el párrafo que se ocultará CON callback.</p>
+    <button id="btnEj2">OCULTA PÁRRAFO (Callback)</button>
+
+    <hr>
+
+    <h3>Ejercicio 3 (Sin Callback)</h3>
+    <p id="texto3" class="parrafo">Este es el párrafo que se ocultará SIN callback.</p>
+    <button id="btnEj3">OCULTA PÁRRAFO (Síncrono)</button>
+
+
+    <script>
+        $(document).ready(function() {
+            
+            // --- EJERCICIO 2: CON CALLBACK ---
+            // El alert saldrá SOLAMENTE cuando termine de ocultarse (después de 2s)
+            $("#btnEj2").click(function() {
+                $("#texto2").hide(2000, function() {
+                    // Esta función es el 'callback'
+                    alert("EL PÁRRAFO ESTÁ OCULTO (Callback ejecutado)");
+                });
+            });
+
+            // --- EJERCICIO 3: SIN CALLBACK ---
+            // El alert sale INMEDIATAMENTE, antes de que el párrafo termine de ocultarse
+            $("#btnEj3").click(function() {
+                $("#texto3").hide(2000);
+                // Al estar en la siguiente línea sin callback, JS no espera.
+                alert("EL PÁRRAFO SE ESTÁ OCULTANDO (Aviso inmediato)");
+            });
+
+        });
+    </script>
+</body>
+</html>

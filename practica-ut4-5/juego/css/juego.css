@@ -1,0 +1,71 @@
+/* ==========================================================
+   ESTILOS PARA EL JUEGO 'EMPAREJADOS'
+   ========================================================== */
+
+/* Zonas donde se deben soltar los colores */
+.drop-box {
+    min-height: 180px;
+    border: 3px dashed #bbb;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+/* Clase aplicada por jQuery UI cuando se arrastra algo válido */
+.ui-droppable-active {
+    border-color: #0d6efd;
+    background-color: #f0f7ff !important;
+}
+
+/* Clase aplicada por jQuery UI cuando el elemento está justo encima */
+.ui-droppable-hover {
+    background-color: #cfe2ff !important;
+    transform: scale(1.02);
+}
+
+/* Elementos que se pueden arrastrar */
+.drag-item {
+    width: 120px;
+    cursor: grab;
+    font-weight: bold;
+    text-transform: capitalize;
+    border-radius: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    user-select: none;
+    z-index: 1000; /* Asegurar que se vea por encima de otros elementos */
+}
+
+.drag-item:active {
+    cursor: grabbing;
+}
+
+/* Clase de ayuda para el drag (clon) */
+.ui-draggable-dragging {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2) !important;
+    opacity: 0.8;
+}
+
+/* Estilo para el contenedor del tiempo */
+#timer-container {
+    transition: background-color 0.5s ease;
+}
+
+/* Animaciones simples */
+.transition-all {
+    transition: all 0.5s ease;
+}
+
+/* Responsive: Ajustes para pantallas pequeñas */
+@media (max-width: 576px) {
+    .drag-item {
+        width: 100px;
+        padding: 10px !important;
+    }
+    .drop-box {
+        min-height: 120px;
+    }
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicios 4 y 5 - DOM</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; display: flex; gap: 50px; }
+        
+        /* --- ESTILOS EJERCICIO 4 --- */
+        .bloque-ej4 { width: 45%; }
+        
+        /* Estilos base dados por el enunciado para los elementos anidados */
+        #contenedorPrincipal * {
+            display: block;
+            border: 2px solid lightgrey;
+            color: lightgrey;
+            padding: 5px;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        /* --- ESTILOS EJERCICIO 5 --- */
+        .bloque-ej5 { width: 45%; }
+        
+        #cajaAmarilla {
+            background-color: yellow;
+            border: 5px solid red; /* Borde rojo */
+            width: 400px;
+            height: 200px;
+            /* Flex para centrar el texto que aparecerá */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            color: black;
+        }
+
+        button { padding: 5px 10px; margin-bottom: 10px; cursor: pointer; }
+        input { padding: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="bloque-ej4">
+        <h2>Ejercicio 4: Find</h2>
+        
+        <label>Elemento: <input type="text" id="inputBusqueda" placeholder="Ej: p, span, div"></label>
+        <br><br>
+        <button id="btnDestacar">Destaca Elemento</button>
+
+        <h3 style="color:black; border:none;">PRINCIPAL</h3>
+        
+        <div id="contenedorPrincipal">
+            <div id="div1">
+                Soy div
+                <p>Soy p
+                    <span>Soy span</span>
+                </p>
+            </div>
+            
+            <p>
+                Soy p
+                <span>Soy span</span>
+            </p>
+
+            <article>
+                Soy article
+                <div id="div2">
+                    Soy div
+                    <p>Soy p
+                        <span>Soy span</span>
+                    </p>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <div class="bloque-ej5">
+        <h2>Ejercicio 5: Dimensiones</h2>
+        
+        <div id="cajaAmarilla">
+            </div>
+        <br>
+        <button id="btnDimensiones">MUESTRA DIMENSIONES</button>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            
+            // --- LÓGICA EJERCICIO 4 ---
+            $("#btnDestacar").click(function() {
+                // 1. Limpiamos estilos anteriores (volvemos al gris)
+                $("#contenedorPrincipal *").css("border", "2px solid lightgrey");
+                
+                // 2. Obtenemos el selector del input
+                let selector = $("#inputBusqueda").val();
+
+                // 3. Buscamos dentro de #contenedorPrincipal y aplicamos estilo rojo
+                if(selector) {
+                    $("#contenedorPrincipal").find(selector).css("border", "2px solid red");
+                }
+            });
+
+            // --- LÓGICA EJERCICIO 5 ---
+            $("#btnDimensiones").click(function() {
+                // Obtenemos ancho y alto
+                let ancho = $("#cajaAmarilla").width();
+                let alto = $("#cajaAmarilla").height();
+                
+                // Insertamos el texto (HTML) dentro del div
+                $("#cajaAmarilla").html(
+                    "ANCHO DE DIV: " + ancho + "<br>" +
+                    "ALTO DE DIV: " + alto
+                );
+            });
+
+        });
+    </script>
+</body>
+</html>

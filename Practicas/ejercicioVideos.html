@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 - Web de Videos</title>
+    <style>
+        body {
+            /* Fondo con marca de agua (simulado con url externa) [cite: 252] */
+            background-image: url('https://via.placeholder.com/1500x1000/eeeeee/cccccc?text=MARCA+DE+AGUA+CIFP');
+            background-attachment: fixed;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        /* --- CABECERA NIVEL 1 [cite: 242] --- */
+        h1 {
+            color: red;
+            border: 5px double red; /* Borde doble */
+            text-align: center;
+            font-weight: bold; /* Negrita [cite: 243] */
+            background-color: rgba(255, 255, 255, 0.8); /* Fondo semi-transparente para leer mejor */
+        }
+
+        /* --- CONTENEDOR FLEXIBLE --- */
+        /* Para poner los videos uno al lado del otro y que se adapten [cite: 245, 246] */
+        .contenedor-videos {
+            display: flex;
+            justify-content: space-around; /* Espacio igual entre elementos */
+            flex-wrap: wrap; /* Si la pantalla es pequeña, bajan de línea */
+            gap: 20px;
+        }
+
+        .columna-video {
+            flex: 1; /* Ocupan el mismo ancho */
+            min-width: 300px; /* Ancho mínimo para que no se aplasten */
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* --- CABECERA NIVEL 2 [cite: 244] --- */
+        h2 {
+            color: green;
+            text-align: left;
+            border-bottom: 2px solid green;
+        }
+
+        /* Estilos de Video y Audio */
+        video {
+            width: 100%; /* Responsive: se adapta al contenedor [cite: 246] */
+            border: 1px solid #333;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* Enlaces de descarga [cite: 250] */
+        .descarga {
+            display: block;
+            margin-top: 10px;
+            color: blue;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+        /* --- ELEMENTOS INTERACTIVOS (DETAILS/SUMMARY) [cite: 248] --- */
+        /* details: caja que se abre/cierra. summary: el título clickeable */
+        
+        details {
+            margin: 10px 0;
+            padding: 5px;
+            border: 1px solid #ccc;
+            background: #fafafa;
+            cursor: pointer;
+        }
+        
+        summary {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>WEB DE VIDEOS - CIFP LA LABORAL</h1>
+
+    <div class="contenedor-videos">
+        
+        <div class="columna-video">
+            <h2>Video 1</h2>
+            <video controls autoplay muted loop>
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                Tu navegador no soporta video.
+            </video>
+
+            <details>
+                <summary>► Explicación Video</summary>
+                <p>Este es el video del Big Buck Bunny. Tienes que pinchar para verme.</p>
+            </details>
+
+            <audio controls autoplay muted>
+                <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+            </audio>
+
+            <details open>
+                <summary>▼ Explicación Audio</summary>
+                <p>Este es un audio de explicación de DIW (visible al inicio).</p>
+            </details>
+
+            <a href="https://www.w3schools.com/html/mov_bbb.mp4" class="descarga" download>Descargar Video</a>
+            <a href="https://www.w3schools.com/html/horse.mp3" class="descarga" download>Descargar Audio</a>
+        </div>
+
+        <div class="columna-video">
+            <h2>Video 2</h2>
+            <video controls autoplay muted loop>
+                <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+            </video>
+            
+            <details>
+                <summary>► Explicación Video</summary>
+                <p>Segundo video de ejemplo sobre naturaleza.</p>
+            </details>
+
+            <audio controls autoplay muted>
+                <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+            </audio>
+
+            <details open>
+                <summary>▼ Explicación Audio</summary>
+                <p>Este es un audio de explicación de DIW.</p>
+            </details>
+
+            <a href="#" class="descarga">Descargar Video</a>
+            <a href="#" class="descarga">Descargar Audio</a>
+        </div>
+
+        <div class="columna-video">
+            <h2>Video 3</h2>
+            <video controls autoplay muted loop>
+                <source src="https://www.w3schools.com/html/rain.mp4" type="video/mp4">
+            </video>
+            
+            <details>
+                <summary>► Explicación Video</summary>
+                <p>Tercer video mostrando lluvia relajante.</p>
+            </details>
+
+            <audio controls autoplay muted>
+                <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+            </audio>
+
+            <details open>
+                <summary>▼ Explicación Audio</summary>
+                <p>Este es un audio de explicación de DIW.</p>
+            </details>
+
+            <a href="#" class="descarga">Descargar Video</a>
+            <a href="#" class="descarga">Descargar Audio</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

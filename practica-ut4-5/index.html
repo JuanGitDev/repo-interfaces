@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoHorizon | Turismo Sostenible y Accesible</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Estilos Personalizados -->
+    <link rel="stylesheet" href="css/estilos.css">
+    <meta name="description" content="EcoHorizon: Viajes sostenibles y accesibles para todos. Descubre el mundo respetando el medio ambiente.">
+</head>
+<body>
+
+    <!-- NAVEGACIÓN PRINCIPAL -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm" role="navigation" aria-label="Menú principal">
+        <div class="container">
+            <!-- Logotipo -->
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="https://cdn-icons-png.flaticon.com/512/2913/2913520.png" alt="Logo EcoHorizon" width="40" height="40" class="me-2">
+                <span class="fw-bold text-success">EcoHorizon</span>
+            </a>
+
+            <!-- Botón Hamburguesa (Accesibilidad: aria-expanded) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navBarMain" aria-controls="navBarMain" aria-expanded="false" aria-label="Abrir menú de navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navBarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active fw-bold" aria-current="page" href="index.html">Inicio</a>
+                    </li>
+                    <!-- Dropdown 1: Destinos -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="dropDestinos" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Destinos
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="dropDestinos">
+                            <li><a class="dropdown-item" href="destinos.html">Europa Sostenible</a></li>
+                            <li><a class="dropdown-item" href="destinos.html">Aventuras en América</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="destinos.html">Ver todos los destinos</a></li>
+                        </ul>
+                    </li>
+                    <!-- Dropdown 2: Servicios -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="dropServicios" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Servicios
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="dropServicios">
+                            <li><a class="dropdown-item" href="servicios.html">Guías Locales</a></li>
+                            <li><a class="dropdown-item" href="servicios.html">Alojamientos Eco</a></li>
+                            <li><a class="dropdown-item" href="servicios.html">Transporte Verde</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contacto.html">Contacto</a>
+                    </li>
+                </ul>
+                
+                <!-- Buscador (Accesibilidad: label oculto para lectores) -->
+                <form class="d-flex" role="search">
+                    <label for="site-search" class="visually-hidden">Buscar en el sitio</label>
+                    <input class="form-control me-2" type="search" placeholder="Buscar destino..." id="site-search" aria-label="Buscar">
+                    <button class="btn btn-outline-success" type="submit">Buscar</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CABECERA / HERO SLIDER -->
+    <header>
+        <div id="ecoCarousel" class="carousel slide" data-bs-ride="carousel">
+            <!-- Indicadores inferiores -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#ecoCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Imagen 1"></button>
+                <button type="button" data-bs-target="#ecoCarousel" data-bs-slide-to="1" aria-label="Imagen 2"></button>
+                <button type="button" data-bs-target="#ecoCarousel" data-bs-slide-to="2" aria-label="Imagen 3"></button>
+            </div>
+            
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=80" class="d-block w-100" alt="Paisaje de montañas con lago cristalino">
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+                        <h1 class="display-4 fw-bold">Descubre lo Natural</h1>
+                        <p>Viajes diseñados para minimizar el impacto ambiental.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80" class="d-block w-100" alt="Bosque denso con rayos de sol">
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+                        <h2 class="display-4 fw-bold">Conecta con la Tierra</h2>
+                        <p>Experiencias auténticas en comunidades locales.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1920&q=80" class="d-block w-100" alt="Selva tropical biodiversa">
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+                        <h2 class="display-4 fw-bold">Preserva el Futuro</h2>
+                        <p>El 5% de tu viaje se destina a proyectos de reforestación.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Controles de navegación -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#ecoCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#ecoCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL (Diseño de Celdas Adaptativo) -->
+    <main class="container my-5">
+        <section class="text-center mb-5">
+            <h2 class="hero-title display-5">Nuestra Filosofía</h2>
+            <p class="lead">EcoHorizon no es solo una agencia, es un compromiso con el planeta y la accesibilidad universal.</p>
+        </section>
+
+        <!-- Rejilla de Características (Grid Adaptativo) -->
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="card h-100 border-0 shadow-sm text-center p-4">
+                    <div class="card-body">
+                        <div class="fs-1 text-success mb-3">🌱</div>
+                        <h3 class="h4">100% Sostenible</h3>
+                        <p>Calculamos y compensamos la huella de carbono de cada trayecto.</p>
+                        <button class="btn btn-eco">Saber más</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="card h-100 border-0 shadow-sm text-center p-4">
+                    <div class="card-body">
+                        <div class="fs-1 text-success mb-3">♿</div>
+                        <h3 class="h4">Universalmente Accesible</h3>
+                        <p>Destinos evaluados para personas con movilidad reducida.</p>
+                        <button class="btn btn-eco">Ver guías</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-12 col-sm-12">
+                <div class="card h-100 border-0 shadow-sm text-center p-4">
+                    <div class="card-body">
+                        <div class="fs-1 text-success mb-3">🤝</div>
+                        <h3 class="h4">Comercio Justo</h3>
+                        <p>Trabajamos directamente con familias y cooperativas locales.</p>
+                        <button class="btn btn-eco">Conócenos</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4 class="h5 mb-3">EcoHorizon</h4>
+                    <p class="small text-secondary">Viajar es vivir, pero viajar con conciencia es preservar. Únete al cambio hacia un turismo más humano y verde.</p>
+                </div>
+                <div class="col-md-4 mb-4 text-center">
+                    <h4 class="h5 mb-3">Enlaces Rápidos</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="destinos.html" class="text-secondary text-decoration-none">Destinos Destacados</a></li>
+                        <li><a href="servicios.html" class="text-secondary text-decoration-none">Servicios Inclusivos</a></li>
+                        <li><a href="contacto.html" class="text-secondary text-decoration-none">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4 text-end">
+                    <h4 class="h5 mb-3">Contacto</h4>
+                    <address class="small text-secondary">
+                        Calle de la Naturaleza, 42<br>
+                        28001 Madrid, España<br>
+                        Email: hola@ecohorizon.com
+                    </address>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="text-center small text-secondary">
+                &copy; 2026 EcoHorizon - Proyecto de Accesibilidad y Usabilidad (DIW)
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

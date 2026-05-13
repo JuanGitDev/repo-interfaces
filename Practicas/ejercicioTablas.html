@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 - Tabla Estilos</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        /* --- CABECERA H1 --- */
+        h1 {
+            font-family: Arial, sans-serif;
+            color: #000;
+        }
+        
+        /* REQUISITO: Primera letra más grande, roja y cursiva */
+        h1::first-letter {
+            font-size: 1.5em;    /* Aumentar tamaño */
+            color: red;          /* Color rojo */
+            font-style: italic;  /* Cursiva */
+        }
+
+        /* --- CONTENEDOR DE LA TABLA --- */
+        /* El enunciado pide un relleno de 7em alrededor de la tabla respecto al borde */
+        .contenedor-tabla {
+            display: inline-block; /* Para que el borde se ajuste al contenido */
+            border: 1px solid #333333; /* Color borde externo (Gris oscuro) */
+            padding: 7em; /* El relleno masivo que pide el ejercicio */
+            background-color: white;
+        }
+
+        /* --- ESTILOS DE LA TABLA --- */
+        table {
+            border-collapse: separate; /* Necesario para usar border-spacing */
+            border-spacing: 0.5em;     /* Espacio entre celdas */
+            text-align: center;
+            font-family: sans-serif;
+        }
+
+        /* Estilos de las celdas (th y td) */
+        th, td {
+            border: 1px solid #999; /* Borde gris de cada celda */
+            padding: 10px 20px;
+            background-color: #EEEEEE; /* Fondo gris claro por defecto */
+        }
+
+        /* Encabezados de la tabla (Negrita por defecto) */
+        thead th {
+            background-color: #EEEEEE; 
+        }
+
+        /* Clase para las celdas amarillas específicas */
+        .amarillo {
+            background-color: #FFFF00; /* Amarillo */
+        }
+
+        /* --- ANIMACIÓN HOVER (AL PASAR EL RATÓN) --- */
+        
+        /* Filas IMPARES (1, 3...): Se ponen ROJAS */
+        /* Usamos 'tbody tr' para no afectar a la cabecera (thead) */
+        tbody tr:nth-child(odd):hover th,
+        tbody tr:nth-child(odd):hover td {
+            background-color: red;
+            color: white; /* Texto blanco para que se lea mejor */
+            cursor: pointer;
+        }
+
+        /* Filas PARES (2, 4...): Se ponen VERDES */
+        tbody tr:nth-child(even):hover th,
+        tbody tr:nth-child(even):hover td {
+            background-color: #00FF00; /* Verde */
+            color: black;
+            cursor: pointer;
+        }
+
+        /* --- PIE DE PÁGINA --- */
+        .pie {
+            margin-top: 20px;
+            font-style: italic;
+            color: #FF00FF; /* Magenta/Rosa según enunciado */
+            font-family: "Times New Roman", serif;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Tabla Ciclos Formativos CIFP La Laboral</h1>
+
+    <div class="contenedor-tabla">
+        <table>
+            <thead>
+                <tr>
+                    <th>Ciclo</th>
+                    <th>Nivel</th>
+                    <th>Alumnado</th>
+                    <th>Turno</th>
+                    <th>Cursos</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th>Informática</th>
+                    <td class="amarillo">CFGS</td>
+                    <td class="amarillo">125</td>
+                    <td class="amarillo">DyV</td>
+                    <td class="amarillo">4</td>
+                </tr>
+                <tr>
+                    <th>Comercio</th>
+                    <td>CFGM</td>
+                    <td>85</td>
+                    <td>D</td>
+                    <td>3</td>
+                </tr>
+                <tr>
+                    <th>Fabricación</th>
+                    <td class="amarillo">CFGS</td>
+                    <td class="amarillo">68</td>
+                    <td class="amarillo">D</td>
+                    <td class="amarillo">2</td>
+                </tr>
+                <tr>
+                    <th>Madera</th>
+                    <td>CFGS</td>
+                    <td>120</td>
+                    <td>V</td>
+                    <td>2</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pie">
+        José A. Sánchez - CIFP La Laboral
+    </div>
+
+</body>
+</html>

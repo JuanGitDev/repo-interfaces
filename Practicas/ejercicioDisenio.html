@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Diseños Web: Fijo, Líquido y Elástico</title>
+    <style>
+        /* --- ESTILOS COMUNES (Colores y tipografía) --- */
+        body {
+            background-color: #CCCC99; /* Fondo verdoso amarillento */
+            font-family: "Times New Roman", serif;
+            margin: 0;
+            padding: 0;
+        }
+        header h1 {
+            color: #800080; /* Morado */
+            text-align: center;
+        }
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        nav li {
+            background-color: #f2f2f2;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-right: 10px solid black; /* Detalle negro derecha */
+        }
+        nav a {
+            text-decoration: none;
+            color: blue;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            border: 2px solid black;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 2px solid black;
+            padding: 5px;
+            text-align: center;
+        }
+        th { color: #800080; text-transform: uppercase; } /* Texto morado */
+        
+        /* =========================================================
+           AQUÍ ELIGES EL TIPO DE DISEÑO (DESCOMENTA EL QUE QUIERAS)
+           ========================================================= */
+
+        /* --- OPCIÓN A: EJERCICIO 4 - DISEÑO FIJO (PX) --- */
+        
+        #contenedor {
+            width: 960px; /* ANCHO FIJO EN PIXELES */
+            margin: 0 auto; /* Centrado */
+            background-color: #CCCC99;
+        }
+        nav {
+            float: left;
+            width: 200px; /* Sidebar fija */
+            margin-right: 20px;
+        }
+        main {
+            float: left;
+            width: 740px; /* Resto del ancho fijo */
+        }
+        footer {
+            clear: both; /* Limpiar floats */
+            padding-top: 20px;
+            font-style: italic;
+        }
+        
+
+        /* --- OPCIÓN B: EJERCICIO 5 - DISEÑO LÍQUIDO/FLUIDO (%) --- */
+        /* PARA USAR ESTE, BORRA O COMENTA LA OPCIÓN A ARRIBA */
+        
+        #contenedor {
+            width: 90%; /* ANCHO EN PORCENTAJE */
+            margin: 0 auto;
+        }
+        nav {
+            float: left;
+            width: 25%; /* Sidebar proporcional */
+        }
+        main {
+            float: left;
+            width: 73%; /* Resto proporcional (dejando margen) */
+            margin-left: 2%;
+        }
+        footer {
+            clear: both;
+            padding-top: 20px;
+        }
+        */
+
+        /* --- OPCIÓN C: EJERCICIO 6 - DISEÑO ELÁSTICO (EM/REM) --- */
+        /* PARA USAR ESTE, BORRA O COMENTA LAS OPCIONES A Y B */
+        
+        #contenedor {
+            max-width: 60em; /* ANCHO MÁXIMO RELATIVO A LA FUENTE */
+            margin: 0 auto;
+            width: 100%;
+        }
+        nav {
+            float: left;
+            width: 15em; /* Sidebar ancho basado en letra */
+        }
+        main {
+            margin-left: 16em; /* Margen para salvar la sidebar */
+            /* En elástico a veces no se usa float para el main, sino margin */
+        }
+        footer {
+            clear: both;
+            padding-top: 2em;
+        }
+        */
+
+    </style>
+</head>
+<body>
+
+    <div id="contenedor">
+        <header>
+            <h1>Página Web DIW - Ejercicios Guías de Estilo</h1>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#">Página principal</a></li>
+                <li><a href="#">Otra Página</a></li>
+                <li><a href="#">Otro Lugar</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <table>
+                <tr>
+                    <th>ESTO</th>
+                    <th>ES</th>
+                    <th>UNA</th>
+                </tr>
+                <tr>
+                    <th>TABLA</th>
+                    <th>CON</th>
+                    <th>ESTILO</th>
+                </tr>
+            </table>
+
+            <p style="color: #800080;">¡Bienvenido a mi primera página con estilo!</p>
+            <p style="color: #800080; text-decoration: line-through;">Los enlaces no funcionan, pero hacen como que si...</p>
+            <p style="color: #800080;">Aunque no contenga mucho contenido, ¡tengo estilo!</p>
+            <p style="color: #800080;">Aquí iría otro párrafo, pero no se me ocurre qué poner</p>
+        </main>
+
+        <footer>
+            <hr style="border: 1px solid #999;">
+            <p>CIFP - La Laboral<br>José A. Sánchez - DIW</p>
+        </footer>
+    </div>
+
+</body>
+</html>

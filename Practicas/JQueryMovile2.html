@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ejercicio 4 - Interfaz Completa</title>
+    
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css" />
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+</head>
+<body>
+
+    <div data-role="page" id="home">
+
+        <div data-role="panel" id="miPanel" data-display="overlay">
+            <h2>Opciones</h2>
+            <ul data-role="listview">
+                <li data-icon="user"><a href="#">Mi Perfil</a></li>
+                <li data-icon="gear"><a href="#">Configuración</a></li>
+                <li data-icon="info"><a href="#">Ayuda</a></li>
+                <li>
+                    <label for="modo-noche">Modo Noche:</label>
+                    <input type="checkbox" data-role="flipswitch" name="modo-noche" id="modo-noche">
+                </li>
+            </ul>
+        </div>
+
+        <div data-role="header" data-position="fixed" data-theme="b">
+            <a href="#miPanel" class="ui-btn ui-icon-bars ui-btn-icon-notext ui-corner-all">Menú</a>
+            <h1>Portal CIFP La Laboral</h1>
+            <a href="#" class="ui-btn ui-icon-search ui-btn-icon-notext ui-corner-all">Buscar</a>
+        </div>
+
+        <div data-role="main" class="ui-content">
+            
+            <h3>Novedades del Curso</h3>
+
+            <form class="ui-filterable">
+                <input id="filtroNoticias" data-type="search" placeholder="Buscar noticias...">
+            </form>
+
+            <ul data-role="listview" data-filter="true" data-input="#filtroNoticias" data-inset="true">
+                <li data-role="list-divider">Viernes, 10 Nov</li>
+                <li>
+                    <a href="#">
+                        <img src="https://via.placeholder.com/80" alt="Icono">
+                        <h2>Examen de Interfaces</h2>
+                        <p>Recuerda traer el portátil cargado.</p>
+                        <span class="ui-li-count">Urgente</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <img src="https://via.placeholder.com/80" alt="Icono">
+                        <h2>Entrega de Prácticas</h2>
+                        <p>Último día para entregar la UT3.</p>
+                        <span class="ui-li-count">12</span>
+                    </a>
+                </li>
+                <li data-role="list-divider">Semana pasadas</li>
+                <li><a href="#">Becas Erasmus+</a></li>
+                <li><a href="#">Calendario Escolar</a></li>
+            </ul>
+
+            <div data-role="collapsible" data-theme="b" data-content-theme="a">
+                <h4>Información del Centro</h4>
+                <p>El CIFP La Laboral es un centro de referencia en formación profesional...</p>
+                <p>Dirección: Calle Falsa 123.</p>
+            </div>
+
+            <button class="ui-btn ui-shadow">Ver más noticias</button>
+
+        </div>
+
+        <div data-role="footer" data-position="fixed" data-theme="b">
+            <div data-role="navbar">
+                <ul>
+                    <li><a href="#" data-icon="home" class="ui-btn-active">Inicio</a></li>
+                    <li><a href="#" data-icon="calendar">Horario</a></li>
+                    <li><a href="#" data-icon="mail">Correo</a></li>
+                </ul>
+            </div>
+            <h4 style="font-size: 0.8em; opacity: 0.7;">CIFP La Laboral - DIW</h4>
+        </div>
+
+    </div>
+
+</body>
+</html>

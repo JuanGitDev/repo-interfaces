@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3 - Párrafos</title>
+    <style>
+        body { margin: 20px; font-family: sans-serif; }
+
+        p {
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-bottom: 2px solid #333; /* Línea de separación */
+            white-space: normal; /* Permite que el texto fluya */
+            overflow: hidden; /* Oculta si se sale del borde */
+        }
+
+        /* Definición de la animación común */
+        @keyframes comprimir {
+            0% { width: 100%; background-color: #eee; font-size: 16px; }
+            50% { width: 40%; background-color: #ffcccc; font-size: 14px; } /* Se estrecha y cambia color */
+            100% { width: 100%; background-color: #eee; font-size: 16px; }
+        }
+
+        /* Aplicamos la animación con tiempos distintos a cada hijo */
+        
+        /* Párrafo 1: 5s */
+        p:nth-of-type(1) {
+            animation: comprimir 5s infinite;
+        }
+        /* Párrafo 2: 3s */
+        p:nth-of-type(2) {
+            animation: comprimir 3s infinite;
+        }
+        /* Párrafo 3: 4s */
+        p:nth-of-type(3) {
+            animation: comprimir 4s infinite;
+        }
+        /* Párrafo 4: 5s */
+        p:nth-of-type(4) {
+            animation: comprimir 5s infinite;
+        }
+
+    </style>
+</head>
+<body>
+
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Doloremque, minus. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Cras mattis consectetur purus sit amet fermentum.</p>
+    
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Doloremque, minus. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Cras mattis consectetur purus sit amet fermentum.</p>
+    
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Doloremque, minus. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Cras mattis consectetur purus sit amet fermentum.</p>
+    
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Doloremque, minus. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Cras mattis consectetur purus sit amet fermentum.</p>
+
+</body>
+</html>

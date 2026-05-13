@@ -1,0 +1,37 @@
+.App {
+  text-align: center;
+  transition: background-color 0.5s ease, color 0.5s ease;
+  min-height: 100vh;
+}
+
+.div_button {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+/* Ejercicio adicional 4: Estilos para el Modo Oscuro */
+.dark-mode {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+/* Ajustes específicos para las tarjetas en modo oscuro */
+.dark-mode div[class*="Card_card"] {
+  background-color: #2d2d2d;
+  border-color: #444;
+  color: #fff;
+}
+
+.dark-mode h2[class*="Card_title"] {
+  color: #fff;
+}
+
+.dark-mode p[class*="Card_content"] {
+  color: #bbb;
+}
+
+.dark-mode div[class*="Card_card"]:hover {
+  background-color: #3d3d3d;
+}

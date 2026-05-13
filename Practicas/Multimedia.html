@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicios UT3 - Multimedia</title>
+    <style>
+        /* --- 1. CONFIGURACIÓN GENERAL --- */
+        body {
+            /* Fondo de pantalla (imagen clara según enunciado) */
+            background-image: url('https://img.freepik.com/foto-gratis/fondo-acuarela-azul-cielo-pintado-mano-forma-nubes_24972-1094.jpg');
+            background-size: cover; /* Cubre toda la web */
+            background-repeat: repeat; /* Se repite si hace falta */
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        /* Contenedor para centrar un poco el contenido */
+        .contenedor {
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        /* --- 2. ANIMACIÓN DEL TÍTULO "VIDEO" --- */
+        /* Requisito: Salir derecha, agrandarse (50->100->50) y llegar a la izquierda */
+        h1.titulo-video {
+            font-size: 50px; /* Tamaño original */
+            animation: animacionVideo 5s forwards; /* Duración 5s */
+        }
+
+        @keyframes animacionVideo {
+            0% {
+                transform: translateX(100%); /* Sale de la derecha */
+                font-size: 50px;
+            }
+            50% {
+                font-size: 100px; /* Se agranda a mitad de camino */
+            }
+            100% {
+                transform: translateX(0); /* Llega a su sitio (izquierda) */
+                font-size: 50px; /* Vuelve a tamaño original */
+            }
+        }
+
+        /* --- 3. ANIMACIÓN DEL TÍTULO "MÚSICA" --- */
+        /* Requisito: Cambiar color (Negro-Blanco-Negro), 50px, Negrita, 4 seg */
+        h1.titulo-musica {
+            font-size: 50px;
+            font-weight: bold;
+            color: black; /* Inicial */
+            animation: animacionMusica 4s infinite; /* Duración 4s */
+        }
+
+        @keyframes animacionMusica {
+            0% { color: black; }
+            50% { color: white; }
+            100% { color: black; }
+        }
+
+        /* --- 4. ESTILOS MULTIMEDIA --- */
+        video {
+            width: 100%; /* Adapta al ancho */
+            max-width: 800px;
+            border: 2px solid #333;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        audio {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        /* --- 5. ELEMENTOS INTERACTIVOS (DETAILS / SUMMARY) --- */
+        details {
+            margin-bottom: 40px; /* Separación entre bloques */
+            width: 100%;
+        }
+
+        /* Título del desplegable (summary) */
+        summary {
+            font-size: 35px; /* Requisito: 35px */
+            cursor: pointer;
+            font-weight: bold;
+            list-style: none; /* Oculta el triangulito por defecto si quieres, o déjalo */
+        }
+        /* Añadimos un icono personalizado si se desea, o dejamos el de defecto */
+
+        /* Contenido del desplegable (p) */
+        details > p {
+            background-color: red; /* Requisito: Fondo rojo */
+            color: yellow;         /* Requisito: Texto amarillo */
+            font-size: 30px;       /* Requisito: Tamaño 30px */
+            padding: 10px;
+            margin: 5px 0 0 0;
+            width: 100%;           /* Requisito: Ocupar 100% */
+            box-sizing: border-box; /* Para que el padding no rompa el ancho */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <h1 class="titulo-video">Vídeo</h1>
+
+        <video controls autoplay muted>
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            Tu navegador no soporta el elemento de video.
+        </video>
+
+        <details>
+            <summary>▼ Explicación Vídeo</summary>
+            <p>Este es un video de explicación de DIW (Big Buck Bunny)</p>
+        </details>
+
+
+        <h1 class="titulo-musica">Música</h1>
+
+        <audio controls autoplay>
+            <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+            Tu navegador no soporta el elemento de audio.
+        </audio>
+
+        <details>
+            <summary>▼ Explicación Audio</summary>
+            <p>Este es un audio de explicación de DIW (Sonido de caballo)</p>
+        </details>
+
+    </div>
+
+</body>
+</html>

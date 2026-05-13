@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinos | EcoHorizon</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="https://cdn-icons-png.flaticon.com/512/2913/2913520.png" alt="Logo EcoHorizon" width="40" height="40">
+                <span class="fw-bold text-success ms-2">EcoHorizon</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navBarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navBarMain">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link active fw-bold dropdown-toggle" href="#" data-bs-toggle="dropdown">Destinos</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="destinos.html">Europa</a></li>
+                            <li><a class="dropdown-item" href="destinos.html">América</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Servicios</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="servicios.html">Guías</a></li>
+                            <li><a class="dropdown-item" href="servicios.html">Alojamientos</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-success text-white py-5 mb-5 text-center">
+        <h1 class="display-3 fw-bold">Nuestros Destinos Eco</h1>
+        <p class="lead">Explora el mundo de forma consciente y sin barreras.</p>
+    </header>
+
+    <main class="container mb-5">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <!-- Destino 1 -->
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Calles históricas de un pueblo en Alemania">
+                    <div class="card-body">
+                        <h2 class="h5 card-title">Selva Negra, Alemania</h2>
+                        <p class="card-text">Rutas de senderismo 100% accesibles y alojamiento en granjas ecológicas certificadas.</p>
+                        <span class="badge bg-success">Sostenible</span>
+                        <span class="badge bg-info text-dark">Accesible</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Destino 2 -->
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Vistas de Machu Picchu en Perú">
+                    <div class="card-body">
+                        <h2 class="h5 card-title">Valle Sagrado, Perú</h2>
+                        <p class="card-text">Experiencia comunitaria en los Andes, respetando las tradiciones y el entorno natural.</p>
+                        <span class="badge bg-success">Comunidad</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Destino 3 -->
+            <div class="col">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1506466010722-395aa2bef877?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Fiordos noruegos con barcos eléctricos">
+                    <div class="card-body">
+                        <h2 class="h5 card-title">Fiordos de Noruega</h2>
+                        <p class="card-text">Cruceros eléctricos silenciosos que no contaminan las aguas cristalinas del norte.</p>
+                        <span class="badge bg-success">Cero Emisiones</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-light py-4 text-center">
+        <p class="mb-0">&copy; 2026 EcoHorizon | Turismo para todos.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

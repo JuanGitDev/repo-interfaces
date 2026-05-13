@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego FASTCLICK</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; overflow: hidden; /* Evita barras de scroll por el movimiento */ }
+        
+        /* Cabecera con flexbox para separar título y timer */
+        header {
+            display: flex; justify-content: space-between; padding: 15px;
+            background: #f4f4f4; border-bottom: 2px solid #ccc; font-size: 1.2em; font-weight: bold;
+        }
+
+        #instruccionesBtn { margin: 10px; padding: 5px 10px; cursor: pointer; }
+
+        /* Contenedor del juego: Ocupa el resto de la pantalla */
+        #zonaJuego {
+            position: relative; /* Necesario para que el botón absoluto se mueva dentro de esto */
+            height: 80vh; 
+            border: 1px solid #ddd;
+            margin: 10px;
+        }
+
+        /* Botón Jugable */
+        #btnPulsame {
+            position: absolute;
+            width: 75px; 
+            height: 50px;
+            bottom: 0;        /* Empieza abajo del todo */
+            left: 50%;        /* Centrado horizontalmente */
+            transform: translateX(-50%); 
+            background-color: #ddd;
+            border: 2px solid #999;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>BIENVENID@ A FASTCLICK</div>
+        <div>Tu tiempo restante es: <span id="timer">10</span></div>
+    </header>
+
+    <button id="instruccionesBtn">COMO SE JUEGA</button>
+
+    <div id="zonaJuego">
+        <button id="btnPulsame">PÚLSAME</button>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // --- VARIABLES GLOBALES DEL JUEGO ---
+            let puntuacion = 0;
+            let tiempo = 10;
+            let timerIntervalo;     // Para guardar el setInterval del tiempo
+            let jugando = false;    // Bandera para saber si la partida está activa
+
+            // Referencias jQuery
+            const $btn = $("#btnPulsame");
+            const $timerDisplay = $("#timer");
+
+            // --- 1. BOTÓN INSTRUCCIONES ---
+            $("#instruccionesBtn").click(function() {
+                alert("Instrucciones:\n1. Pulsa el botón para iniciar.\n2. Persigue el botón y haz clic todas las veces que puedas.\n3. Tienes 10 segundos.");
+            });
+
+            // --- 2. ANIMACIÓN DEL BOTÓN (RECURSIVA) ---
+            function moverBoton() {
+                if (!jugando) return; // Si el juego paró, no animamos más
+
+                // Calculamos hasta dónde subir (Alto contenedor - Alto botón)
+                let altura = $("#zonaJuego").height() - $btn.height();
+
+                // .animate(propiedades, duración, easing, callback cuando termina)
+                // Subir
+                $btn.animate({ bottom: altura + "px" }, 1500, "linear", function() {
+                    // Bajar (cuando termina de subir)
+                    $btn.animate({ bottom: "0px" }, 1500, "linear", function() {
+                        // Repetir (cuando termina de bajar)
+                        moverBoton();
+                    });
+                });
+            }
+
+            // --- 3. LÓGICA DE CLIC EN EL BOTÓN ---
+            $btn.click(function() {
+                // A) Si es el PRIMER clic, iniciamos todo
+                if (!jugando) {
+                    jugando = true;
+                    puntuacion = 0;
+                    tiempo = 10;
+                    $timerDisplay.text(tiempo);
+
+                    // Arrancar cronómetro
+                    timerIntervalo = setInterval(cuentaAtras, 1000);
+                    
+                    // Arrancar movimiento
+                    moverBoton();
+                }
+
+                // B) Sumar puntos (siempre que se haga clic)
+                puntuacion++;
+                // console.log("Puntos: " + puntuacion); // Debug
+            });
+
+            // --- 4. CUENTA ATRÁS ---
+            function cuentaAtras() {
+                tiempo--;
+                $timerDisplay.text(tiempo);
+
+                if (tiempo <= 0) {
+                    finDelJuego();
+                }
+            }
+
+            // --- 5. FIN DEL JUEGO Y REINICIO ---
+            function finDelJuego() {
+                // Paramos temporizador
+                clearInterval(timerIntervalo);
+                
+                // Paramos animación del botón en seco (true)
+                $btn.stop(true);
+                
+                // Mostramos alerta. El código se detiene aquí hasta que el usuario pulse Aceptar.
+                alert("Puntuación: " + puntuacion);
+
+                // --- REINICIO (Sucede al aceptar el alert) ---
+                jugando = false;
+                tiempo = 10;
+                puntuacion = 0;
+                
+                // Reseteamos visuales
+                $timerDisplay.text(10);
+                $btn.css({ bottom: "0px" }); // Devolvemos el botón abajo
+            }
+        });
+    </script>
+</body>
+</html>

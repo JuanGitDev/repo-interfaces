@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 - CSS Grid</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body {
+            font-family: 'Times New Roman', serif;
+            background-color: #B0C4DE; /* Azul acero claro (similar a la imagen) */
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* --- CONFIGURACIÓN DEL GRID --- */
+        .grid-container {
+            display: grid;
+            /* Definimos 3 columnas: Izquierda(1fr) - Centro(2fr, más ancha) - Derecha(1fr) */
+            grid-template-columns: 1fr 2fr 1fr;
+            /* Las filas son automáticas según contenido */
+            gap: 20px; /* Espacio entre las cajas del grid */
+            max-width: 1200px;
+            margin: 0 auto; /* Centrar todo el bloque en pantalla */
+        }
+
+        /* --- CABECERA (H1) --- */
+        .header {
+            grid-column: 1 / -1; /* Ocupa todas las columnas (de la 1 a la última) */
+            text-align: center;
+            padding: 10px;
+        }
+
+        h1 {
+            font-family: Arial, sans-serif;
+            font-style: italic;
+            font-weight: bold;
+            font-size: 2em;
+            color: #000;
+        }
+
+        /* TRUCO EXAMEN: Añadir texto antes y después mediante CSS */
+        h1::before {
+            content: "Módulo: "; /* Texto anterior */
+            color: red;
+            font-style: normal;
+        }
+
+        h1::after {
+            content: " CSS Grid Layout"; /* Texto posterior */
+            color: red;
+            font-style: italic;
+        }
+
+        /* --- BARRA DE NAVEGACIÓN --- */
+        .navbar {
+            grid-column: 1 / -1; /* Ocupa todo el ancho */
+            text-align: center;
+            border-top: 2px solid white;    /* Líneas blancas decorativas */
+            border-bottom: 2px solid white;
+            padding: 10px 0;
+            margin-bottom: 20px;
+        }
+
+        .navbar a {
+            text-decoration: none; /* Quitar subrayado */
+            color: #D2691E;        /* Color teja/naranja oscuro */
+            background-color: #E0E0E0;
+            padding: 5px 15px;
+            margin: 0 5px;
+            border: 1px solid #999;
+            border-radius: 4px;
+            font-family: sans-serif;
+            font-weight: bold;
+        }
+
+        /* Hover y clase 'active' */
+        .navbar a:hover, .navbar a.active {
+            background-color: #333; /* Fondo oscuro al pasar ratón */
+            color: white;
+        }
+
+        /* --- ESTILOS DE TEXTO --- */
+        h2 {
+            font-family: Arial, sans-serif;
+            font-size: 1.2em;
+            color: black;
+        }
+
+        /* Primera letra del H2 en rojo/grande/cursiva */
+        h2::first-letter {
+            color: red;
+            font-size: 1.5em;
+            font-style: italic;
+        }
+
+        p {
+            font-size: 0.95em;
+            text-align: justify;
+            line-height: 1.4;
+        }
+
+        /* Líneas divisorias punteadas (HR) */
+        hr.punteada {
+            border: none;
+            border-top: 2px dotted #D2691E; /* Punteado naranja */
+            width: 50%;
+            margin: 20px 0;
+        }
+
+        /* --- COLUMNAS LATERALES Y CENTRAL --- */
+        /* Al usar Grid, los divs se colocan en orden automáticamente en las 3 columnas definidas */
+        .columna {
+            padding: 10px;
+        }
+        
+        /* Líneas blancas verticales para separar el centro (opcional visualmente) */
+        .columna-centro {
+            border-left: 1px dotted white;
+            border-right: 1px dotted white;
+        }
+
+        /* Redes Sociales (Derecha) */
+        .social h3 {
+            font-size: 0.9em;
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+        .fecha {
+            display: block;
+            text-align: right;
+            color: #D2691E;
+            font-size: 0.8em;
+            font-style: italic;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            grid-column: 1 / -1; /* Ocupa todo el ancho */
+            border-top: 2px dotted #D2691E;
+            margin-top: 20px;
+            padding-top: 10px;
+        }
+
+        .firma {
+            text-align: center;
+            color: #D2691E; /* Color salmón/rosado */
+            font-style: italic;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-container">
+        
+        <header class="header">
+            <h1>Diseño de Interfaces Web</h1>
+        </header>
+
+        <nav class="navbar">
+            <a href="#" class="active">Inicio</a>
+            <a href="#">Contenido</a>
+            <a href="#">Imágenes</a>
+            <a href="#">Enlaces</a>
+            <a href="#">Contacto</a>
+        </nav>
+
+        <div class="columna">
+            <h2>Modelo de Cajas</h2>
+            <p>Es una de las características más importantes en las hojas de estilo. Cuando se crea una página HTML, el uso de cada etiqueta simula lo que podría considerarse una "caja".</p>
+            <hr class="punteada">
+            <p>El uso de las guías de estilo con CSS permite modificar todas las características de cada una de las cajas creadas.</p>
+            <p>Las propiedades principales con las que trabaja el modelo de cajas son "height" y "width".</p>
+            <hr class="punteada">
+            <p>Los márgenes tienen un comportamiento un tanto peculiar llamado "margin collapsing".</p>
+        </div>
+
+        <div class="columna columna-centro">
+            <h2>Herencia de Estilos</h2>
+            <p>Cuando hablamos de CSS, la herencia es el mecanismo mediante el cual determinadas propiedades de un elemento "raíz o padre" se transmiten a sus "hijos". No todas las propiedades CSS son heredables.</p>
+            <p>Sin embargo, existen otras propiedades cuyo valor no se hereda, como el caso de los bordes (border).</p>
+            <hr class="punteada">
+            <p>La simplicidad está dada por varios factores a tener en cuenta. El primer concepto importante es que los elementos gráficos o visuales que componen la interfaz deben ser claros.</p>
+        </div>
+
+        <div class="columna">
+            <h2>Redes Sociales</h2>
+            
+            <div class="social">
+                <h3>TWITTER</h3>
+                <p>El tamaño máximo para la escritura de mensajes en Twitter es de 140 caracteres, ¿o no?</p>
+                <span class="fecha">09:25 - 22/01/2025</span>
+            </div>
+            
+            <hr class="punteada">
+
+            <div class="social">
+                <h3>FACEBOOK</h3>
+                <p>Facebook corre peligro por la fuga de datos privados que se produjo el año pasado.</p>
+                <span class="fecha">14:35 - 07/11/2025</span>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <h2>Cierre de Guías de Estilo</h2>
+            <p>CSS Grid Layout es una tecnología para desarrolladores web que contiene funciones de diseño. El CSS grid se puede utilizar para lograr diseños elásticos diferentes y destaca por permitir dividir una página en áreas.</p>
+            <p>Al igual que ocurre con las tablas, el Grid Layout permite a un desarrollador alinear elementos en columnas y filas.</p>
+            
+            <div class="firma">
+                José A. Sánchez - CIFP La Laboral
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>
